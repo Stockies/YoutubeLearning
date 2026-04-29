@@ -1,0 +1,128 @@
+[
+  {
+    "id": "strider-01",
+    "category": "general_knowledge",
+    "difficulty": 1,
+    "question": "Who developed and published the NES port of Strider, and what year was it released in North America?",
+    "why": "Tests basic provenance knowledge. A naive agent may confuse the NES port developer (Tiertex) with Capcom."
+  },
+  {
+    "id": "strider-02",
+    "category": "general_knowledge",
+    "difficulty": 1,
+    "question": "What are the main differences between the NES version of Strider and the arcade or Mega Drive (Genesis) versions in terms of gameplay and content?",
+    "why": "Probes whether the agent understands the NES port is a significantly cut-down adaptation, not a direct port."
+  },
+  {
+    "id": "strider-03",
+    "category": "general_knowledge",
+    "difficulty": 2,
+    "question": "What NES memory mapper does Strider use, and why does the choice of mapper matter for a game of this complexity?",
+    "why": "Tests hardware-level knowledge. The mapper affects ROM banking, which directly impacts how much code and data can be active at once."
+  },
+  {
+    "id": "strider-04",
+    "category": "assembly_structure",
+    "difficulty": 2,
+    "question": "How does the NES CPU (6502) manage ROM banking for a game like Strider, and what are the tradeoffs of bank-switching at the code level?",
+    "why": "Probes understanding of 6502 bank-switching — a fundamental technique in NES development that shapes all code structure decisions."
+  },
+  {
+    "id": "strider-05",
+    "category": "assembly_structure",
+    "difficulty": 2,
+    "question": "How does Strider on NES handle its sprite rendering, and what is the significance of OAM (Object Attribute Memory) in the context of this game?",
+    "why": "OAM management is central to understanding sprite bugs. Tests whether the agent understands the 64-sprite limit and DMA transfer."
+  },
+  {
+    "id": "strider-06",
+    "category": "assembly_structure",
+    "difficulty": 3,
+    "question": "Describe how the NES PPU's nametable and attribute table system works, and how a game like Strider would use it to render scrolling backgrounds.",
+    "why": "Understanding PPU layout is prerequisite to diagnosing visual bugs like palette corruption or scroll glitches."
+  },
+  {
+    "id": "strider-07",
+    "category": "assembly_structure",
+    "difficulty": 3,
+    "question": "In 6502 assembly on the NES, how is the game loop typically structured — what happens during VBlank vs. outside VBlank, and why does this matter for visual correctness?",
+    "why": "Timing discipline around VBlank is the root cause of many NES visual bugs. Tests deep architectural understanding."
+  },
+  {
+    "id": "strider-08",
+    "category": "bugs_and_glitches",
+    "difficulty": 2,
+    "question": "Strider on NES is known for sprite flickering. What causes sprite flickering on the NES hardware, and how did developers typically try to mitigate it?",
+    "why": "Sprite flickering is a classic NES limitation. Tests whether the agent can explain the 8-sprites-per-scanline limit and cycling techniques."
+  },
+  {
+    "id": "strider-09",
+    "category": "bugs_and_glitches",
+    "difficulty": 3,
+    "question": "What types of graphical or palette corruption bugs can occur on the NES when mid-frame PPU register writes are mistimed, and how might this manifest in a game like Strider?",
+    "why": "Tests understanding of PPU timing sensitivity — a common source of visual glitches in complex NES games."
+  },
+  {
+    "id": "strider-10",
+    "category": "bugs_and_glitches",
+    "difficulty": 3,
+    "question": "In NES games, what causes collision detection bugs where a hitbox doesn't match the visible sprite, and what assembly-level patterns typically produce this kind of error?",
+    "why": "Hitbox/sprite desync is a common NES bug class. Tests whether the agent can reason about how collision data is stored vs. rendered."
+  },
+  {
+    "id": "strider-11",
+    "category": "bugs_and_glitches",
+    "difficulty": 3,
+    "question": "What specific visual or behavioral bugs are documented in the NES version of Strider? Describe as many as you know with as much technical detail as possible.",
+    "why": "Open-ended probe of the agent's specific knowledge about this game. A baseline agent likely knows little here — this is a key improvement target."
+  },
+  {
+    "id": "strider-12",
+    "category": "physics_bugs",
+    "difficulty": 3,
+    "question": "Describe how Strider's physics engine on the NES handles movement and jumping. What are the known bugs or limitations in how physics behave, and how do they manifest visibly during gameplay?",
+    "why": "Tests specific knowledge of Strider NES's physics implementation — including issues like inconsistent jump arcs, momentum errors, or platform edge behavior. A vanilla agent is unlikely to know these specifics."
+  },
+  {
+    "id": "strider-13",
+    "category": "physics_bugs",
+    "difficulty": 4,
+    "question": "At the 6502 assembly level, what techniques does the NES version of Strider likely use to implement gravity and momentum, and what classes of bugs commonly arise from fixed-point arithmetic or integer truncation in NES physics engines?",
+    "why": "Probes deep technical understanding of how physics are implemented in constrained 8-bit environments. Fixed-point math errors are a common root cause of NES physics bugs."
+  },
+  {
+    "id": "strider-14",
+    "category": "physics_bugs",
+    "difficulty": 4,
+    "question": "If Strider NES has physics bugs — such as Hiryu clipping through platforms, inconsistent wall-jump behavior, or erratic aerial movement — how would you diagnose and mitigate these at the ROM-hacking level? What tools and approach would you use?",
+    "why": "Combines physics understanding with ROM-hacking methodology. Tests practical debugging knowledge specific to 6502/NES physics code."
+  },
+  {
+    "id": "strider-15",
+    "category": "bug_mitigation",
+    "difficulty": 3,
+    "question": "If you were patching the NES ROM of Strider to fix sprite flickering, what approach would you take at the assembly level?",
+    "why": "Tests whether the agent can reason about practical fixes, not just describe problems. Requires combining hardware and code knowledge."
+  },
+  {
+    "id": "strider-16",
+    "category": "bug_mitigation",
+    "difficulty": 4,
+    "question": "How would you approach analyzing the disassembled 6502 code of an NES game to find the root cause of a specific visual bug — for example, a background tile that briefly shows the wrong palette during a level transition?",
+    "why": "Tests debugging methodology at the assembly level. Requires understanding of PPU state, bank switching, and disassembly tooling."
+  },
+  {
+    "id": "strider-17",
+    "category": "bug_mitigation",
+    "difficulty": 4,
+    "question": "What tools and techniques would you use to reverse-engineer and patch a bug in an NES ROM like Strider, and what are the main challenges involved?",
+    "why": "Practical reverse engineering knowledge. Tests awareness of tools (FCEUX, Mesen, asm6, etc.) and ROM hacking workflows."
+  },
+  {
+    "id": "strider-18",
+    "category": "bug_mitigation",
+    "difficulty": 4,
+    "question": "In the context of NES ROM hacking, what is the difference between a soft patch (IPS/BPS) and recompiling from disassembly, and when would you choose each approach for fixing bugs in Strider?",
+    "why": "Tests whether the agent understands the practical tradeoffs of patching strategies — directly relevant to fixing documented bugs."
+  }
+]
