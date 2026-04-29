@@ -1,0 +1,29 @@
+# Core LLM & Agent
+openai>=1.0.0
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-openai>=0.1.0
+
+# YouTube
+youtube-transcript-api>=0.6.2
+
+# Web scraping
+trafilatura>=1.9.0
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# Embeddings & Vector DB
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Reranking
+cohere>=5.0.0
+
+# Notebooks & dev tools
+jupyter>=1.0.0
+ipykernel>=6.0.0
+python-dotenv>=1.0.0
+
+# Utilities
+tqdm>=4.66.0
+pydantic>=2.0.0
