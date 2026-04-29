@@ -1,24 +1,10 @@
 [
   {
-    "id": "strider-01",
-    "category": "general_knowledge",
-    "difficulty": 1,
-    "question": "Who developed and published the NES port of Strider, and what year was it released in North America?",
-    "why": "Tests basic provenance knowledge. A naive agent may confuse the NES port developer (Tiertex) with Capcom."
-  },
-  {
-    "id": "strider-02",
-    "category": "general_knowledge",
-    "difficulty": 1,
-    "question": "What are the main differences between the NES version of Strider and the arcade or Mega Drive (Genesis) versions in terms of gameplay and content?",
-    "why": "Probes whether the agent understands the NES port is a significantly cut-down adaptation, not a direct port."
-  },
-  {
     "id": "strider-03",
-    "category": "general_knowledge",
+    "category": "assembly_structure",
     "difficulty": 2,
     "question": "What NES memory mapper does Strider use, and why does the choice of mapper matter for a game of this complexity?",
-    "why": "Tests hardware-level knowledge. The mapper affects ROM banking, which directly impacts how much code and data can be active at once."
+    "why": "The mapper directly determines how code and data are banked — foundational to understanding all code structure decisions in the ROM."
   },
   {
     "id": "strider-04",

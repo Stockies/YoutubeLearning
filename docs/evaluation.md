@@ -19,17 +19,16 @@ Without a baseline, "improvement" is subjective.
 
 **File:** `evals/questions/strider_eval_set.json`
 
-15 questions across 4 categories and 4 difficulty levels:
+16 questions across 4 categories and 4 difficulty levels:
 
 | Category | # Questions | Tests |
 |---|---|---|
-| `general_knowledge` | 2 | Basic facts about the NES port — developer, year, differences from arcade |
-| `assembly_structure` | 4 | NES hardware architecture — 6502 banking, OAM, PPU, VBlank discipline |
+| `assembly_structure` | 5 | NES hardware architecture — mapper, 6502 banking, OAM, PPU, VBlank discipline |
 | `bugs_and_glitches` | 4 | Sprite flickering causes, palette corruption, hitbox bugs, Strider-specific bugs |
+| `physics_bugs` | 3 | Physics engine behavior, manifestations in-game, 6502 fixed-point math bugs, mitigation |
 | `bug_mitigation` | 4 | Assembly-level fixes, ROM patching, reverse engineering tooling |
 
 **Difficulty scale:**
-- `1` — Factual recall, findable on Wikipedia
 - `2` — Requires NES hardware knowledge
 - `3` — Requires combining hardware + game-specific knowledge
 - `4` — Requires reverse engineering / ROM hacking expertise
